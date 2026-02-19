@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://horta30.github.io/COLLICO-6/sitemap.xml

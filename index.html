@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://cdn.jsdelivr.net" rel="preconnect"/><link crossorigin="anonymous" href="https://basemaps.cartocdn.com" rel="preconnect"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<meta content="Explora el Parque Collico en Valdivia. Mapa oficial de senderos con dificultad, direccionalidad y navegación para actividades al aire libre. Andar es conservar." name="description"/>
+<title>Parque Collico | Mapa Oficial de Senderos – Valdivia</title>
+<!-- MapLibre GL JS -->
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- App data & styles -->
+<script src="data/collico.js"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="https://horta30.github.io/COLLICO-6/" rel="canonical"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="#0a100c" name="theme-color"/><meta content="Parque Collico – Mapa Oficial de Senderos (Valdivia)" property="og:title"/><meta content="Explora el Parque Collico en Valdivia. Mapa oficial de senderos con dificultad, direccionalidad y navegación para actividades al aire libre. Andar es conservar." property="og:description"/><meta content="website" property="og:type"/><meta content="https://horta30.github.io/COLLICO-6/" property="og:url"/><meta content="https://horta30.github.io/COLLICO-6/assets/og-parque-collico-1200x630.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="es_CL" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="Parque Collico – Mapa Oficial de Senderos" name="twitter:title"/><meta content="Explora el Parque Collico en Valdivia. Mapa oficial de senderos con dificultad, direccionalidad y navegación para actividades al aire libre. Andar es conservar." name="twitter:description"/><meta content="https://horta30.github.io/COLLICO-6/assets/og-parque-collico-1200x630.png" name="twitter:image"/><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Park", "name": "Parque Collico", "description": "Parque público en Valdivia con red de senderos recreativos y deportivos. Mapa oficial con dificultad y direccionalidad de senderos.", "address": {"@type": "PostalAddress", "addressLocality": "Valdivia", "addressRegion": "Región de Los Ríos", "addressCountry": "CL"}, "publicAccess": true}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Mapa Parque Collico", "url": "https://horta30.github.io/COLLICO-6/", "inLanguage": "es-CL", "potentialAction": {"@type": "SearchAction", "target": "https://horta30.github.io/COLLICO-6/?q={search_term_string}", "query-input": "required name=search_term_string"}}]</script></head>
+<body><noscript>Este mapa requiere JavaScript para funcionar.</noscript>
+<!-- ── MAP ── -->
+<div id="map"></div>
+<!-- ── LOADER ── -->
+<div aria-hidden="true" class="loader" id="loader">
+<div class="loader-inner">
+<div class="loader-icon">
+<svg fill="none" height="48" viewbox="0 0 48 48" width="48">
+<circle cx="24" cy="24" opacity="0.3" r="22" stroke="#2dc653" stroke-width="1.5"></circle>
+<path d="M24 8 L28 20 L24 16 L20 20 Z" fill="#2dc653"></path>
+<path d="M24 16 L32 32 L24 28 L16 32 Z" fill="#2dc653" opacity="0.7"></path>
+<path d="M16 32 L32 32 L24 40 Z" fill="#2dc653" opacity="0.4"></path>
+</svg>
+</div>
+<div class="loader-name">Parque Collico</div>
+<div class="loader-sub">Valdivia, Chile</div>
+<div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+</div>
+<!-- ── TOP CONTROLS ── -->
+<div class="top-bar">
+<div class="top-bar-left">
+<button aria-label="Cambiar idioma" class="icon-btn" id="lang-btn" title="ES / EN">
+<span id="lang-label" style="font-size:11px;font-weight:700;letter-spacing:0.05em">ES</span>
+</button>
+</div>
+<div class="top-bar-right">
+<button aria-label="Mi ubicación" class="icon-btn" id="location-btn">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path></svg>
+</button>
+<button aria-label="Seguridad" class="icon-btn safety" id="safety-btn">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+</button>
+</div>
+</div>
+<!-- ── TRAIL POPUP (shown on tap) ── -->
+<div aria-modal="true" class="trail-popup hidden" id="trail-popup" role="dialog">
+<button aria-label="Cerrar" class="popup-close" id="popup-close">×</button>
+<div id="popup-content"></div>
+</div>
+<!-- ── SAFETY PANEL ── -->
+<div aria-label="Panel de seguridad" aria-modal="true" class="safety-panel" id="safety-panel" role="dialog">
+<div class="safety-header">
+<h2 id="txt-safety-title">Seguridad</h2>
+<button aria-label="Cerrar" class="close-btn" id="safety-close">×</button>
+</div>
+<div class="safety-body">
+<div class="safety-notice">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:#ffd600" viewbox="0 0 24 24" width="16"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+<span id="txt-safety-notice">Este panel es informativo. En caso de emergencia real llama al 131.</span>
+</div>
+<div class="safety-block">
+<div class="safety-label" id="txt-location-label">Mi ubicación</div>
+<button class="safety-action-btn" id="share-location-btn">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+<span id="txt-share-loc">Compartir mi ubicación GPS</span>
+</button>
+<div class="location-status" id="location-status"></div>
+</div>
+<div class="safety-block">
+<div class="safety-label" id="txt-emergency-label">Emergencias Chile</div>
+<div class="safety-emergency">
+<a class="emergency-link" href="tel:131">🚑 131 — Ambulancia (SAMU)</a>
+<a class="emergency-link" href="tel:133">🚒 133 — Bomberos</a>
+<a class="emergency-link" href="tel:130">🏔️ 130 — CONAF Emergencias</a>
+</div>
+</div>
+<div class="safety-block" id="meetup-block">
+<div class="safety-label" id="txt-meetup-label">Puntos de encuentro</div>
+<div class="meetup-list" id="meetup-list"></div>
+</div>
+</div>
+</div>
+<!-- ── OVERLAY ── -->
+<div aria-hidden="true" class="overlay hidden" id="overlay"></div>
+<!-- ── APP ── -->
+<script defer="defer" src="js/app.js"></script>
+<section class="seo" id="seo"><h2>Parque Collico – Parque público y senderos</h2><p>El Parque Collico, en Valdivia (Región de Los Ríos), es un espacio público para recreación, deporte y vida al aire libre. Este mapa oficial reúne los senderos del parque con información clara de dificultad y direccionalidad (unidireccional o bidireccional), para planificar recorridos de forma segura.</p><p>El parque admite múltiples actividades. Cuando corresponde, algunos senderos indican especialidad (por ejemplo, ciclismo o caminata). En otros casos, solo se presenta la información esencial del sendero.</p><p>Andar es conservar.</p><ul><li>Parque Collico Valdivia</li><li>Mapa de senderos Valdivia</li><li>Actividades al aire libre en Valdivia</li><li>Senderos fáciles, intermedios y difíciles</li></ul></section></body>
+</html>
